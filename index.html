@@ -1,1 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Matthew Burton is a game developer, designer, educator, and creator. Explore games, projects, press appearances, and more.">
+  <meta property="og:title" content="Matthew Burton | Game Developer">
+  <meta property="og:description" content="Games, projects, experiments, and more from Matthew Burton.">
+  <meta property="og:type" content="website">
+  <title>Matthew Burton | Game Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050605;
+      --panel: rgba(8, 13, 9, .72);
+      --white: #f3f3f3;
+      --glow: rgba(255,255,255,.55);
+      --dim: #c5c5c5;
+      --line: rgba(255,255,255,.88);
+      --max: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--white);
+      font-family: "VT323", monospace; font-size: 22px; line-height: 1.25;
+      text-shadow: 0 0 4px rgba(255,255,255,.22); overflow-x: hidden;
+      animation: flicker 7s infinite;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0px, rgba(255,255,255,.045) 1px, transparent 1px, transparent 4px);
+      opacity: .22; animation: scan 18s linear infinite;
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9998;
+      box-shadow: inset 0 0 160px 38px #000;
+    }
+    @keyframes flicker { 0%,100% {opacity:1} 50% {opacity:.985} 52% {opacity:.97} 55% {opacity:.99} }
+    @keyframes scan { from { background-position-y: 0 } to { background-position-y: 200vh } }
+    a { color: var(--white); }
+    a:hover { text-shadow: 0 0 12px white; }
+    img, video { max-width: 100%; }
+    .wrap { width: min(var(--max), calc(100% - 42px)); margin: auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      padding: 22px 0 16px; border-bottom: 2px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand-icon { font-size: 42px; line-height: 1; filter: drop-shadow(0 0 8px white); }
+    .brand-name { font-size: clamp(20px, 3vw, 28px); font-weight: 900; line-height: 1.15; letter-spacing: 1px; }
+    .brand-sub { font-size: 14px; font-weight: bold; letter-spacing: 1px; }
+    nav { display: flex; gap: clamp(12px, 3vw, 32px); flex-wrap: wrap; justify-content: flex-end; }
+    nav a { text-decoration: none; font-weight: bold; text-transform: uppercase; }
+    .hero-intro { text-align: center; padding: 26px 0 20px; }
+    h1, h2, h3, .brand-name, nav a, .btn, .panel-heading, footer { font-family: "VT323", monospace; }
+    h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.15; margin: 0 0 8px; text-shadow: 0 0 12px var(--glow), 0 0 22px rgba(255,255,255,.25); }
+    .hero-intro p { font-size: clamp(16px, 2vw, 22px); margin: 0; font-weight: bold; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 24px; margin: 0 auto 28px; }
+    .frame { border: 2px solid var(--line); border-radius: 8px; box-shadow: 0 0 14px var(--glow), inset 0 0 16px rgba(255,255,255,.06); overflow: hidden; background: var(--panel); }
+    .portrait { min-height: 320px; display: flex; align-items: center; justify-content: center; background: #101210; }
+    .portrait img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; display: block; }
+    .placeholder { color: #aaa; padding: 30px; text-align: center; }
+    .video-panel { display: flex; flex-direction: column; }
+    .panel-heading { padding: 12px 16px; font-weight: bold; display: flex; align-items: center; gap: 10px; text-transform: uppercase; }
+    .video-panel video { width: 100%; aspect-ratio: 16/9; background: #080808; display: block; object-fit: cover; }
+    .video-placeholder { aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg,#111,#242424,#080808); color: #aaa; text-align: center; padding: 24px; }
+    section { padding: 18px 0 26px; border-top: 2px solid var(--line); }
+    section h2 { font-size: clamp(24px, 3vw, 36px); margin: 0 0 18px; text-shadow: 0 0 12px var(--glow); }
+    .games-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .game-card { text-align: center; }
+    .game-art { aspect-ratio: 5/3; display: flex; justify-content: center; align-items: center; background: #111; border: 2px solid white; border-radius: 8px; overflow: hidden; box-shadow: 0 0 12px var(--glow); }
+    .game-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .game-art .placeholder { padding: 10px; }
+    .game-card h3 { margin: 10px 0 4px; font-size: 24px; }
+    .game-card p { margin: 0 auto 14px; max-width: 34ch; }
+    .btn { display: inline-block; border: 2px solid white; border-radius: 6px; padding: 8px 18px; text-decoration: none; font-weight: bold; text-transform: uppercase; box-shadow: 0 0 8px var(--glow); transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 16px white; }
+    .press-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .press-card { display: flex; min-height: 110px; justify-content: center; align-items: center; text-align: center; padding: 16px; border: 2px solid white; border-radius: 8px; text-decoration: none; font-size: 22px; font-weight: bold; box-shadow: 0 0 8px var(--glow); }
+    .press-card img { max-height: 80px; max-width: 100%; object-fit: contain; }
+    .small-games { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; }
+    .small-game { text-align: center; text-decoration: none; }
+    .small-game .game-art { aspect-ratio: 1/1; }
+    .small-game h3 { margin: 8px 0 0; font-size: 16px; }
+    .about-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .about-contact > div + div { border-left: 2px solid white; padding-left: 28px; }
+    .about-contact h2 { margin-bottom: 10px; }
+    .social { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-top: 22px; }
+    .social a { text-decoration: none; font-weight: bold; }
+    footer { text-align: center; border-top: 2px solid white; padding: 18px 0 34px; margin-top: 12px; }
+    .muted { color: var(--dim); }
+    @media(max-width: 850px) {
+      .intro-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .press-grid { grid-template-columns: repeat(2,1fr); }
+      .small-games { grid-template-columns: repeat(3,1fr); }
+    }
+    @media(max-width: 620px) {
+      .wrap { width: calc(100% - 26px); }
+      header { align-items: flex-start; flex-direction: column; }
+      nav { justify-content: flex-start; gap: 16px; }
+      .intro-grid, .games-grid, .about-contact { grid-template-columns: 1fr; }
+      .portrait, .portrait img { min-height: 260px; }
+      .about-contact > div + div { border-left: none; border-top: 2px solid white; padding: 24px 0 0; }
+      .small-games { grid-template-columns: repeat(2,1fr); }
+      .press-grid { grid-template-columns: repeat(2,1fr); }
+      body { font-size: 20px; }
+    }
+    @media(prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top" aria-label="Matthew Burton home">
+        <span class="brand-icon" aria-hidden="true">🎮</span>
+        <span><span class="brand-name">MATTHEW BURTON</span><br><span class="brand-sub">GAME DEVELOPER</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#games">Games</a><a href="#press">Press</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+    </header>
 
+    <main id="top">
+      <div class="hero-intro">
+        <h1>Hi, I'm Matthew Burton!</h1>
+        <p>I create games, build experiences, and love what I do.</p>
+      </div>
+
+      <div class="intro-grid">
+        <!-- Replace portrait-placeholder.jpg with your own portrait image. -->
+        <div class="frame portrait">
+          <img src="images/matthew-burton.jpg" alt="Portrait of Matthew Burton" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div class="placeholder" style="display:none"><strong>YOUR PORTRAIT</strong><br><br>Place your image at<br><code>images/matthew-burton.jpg</code></div>
+        </div>
+        <!-- Replace sizzle-reel.mp4 with your video file, or use a YouTube embed instead. -->
+        <div class="frame video-panel">
+          <div class="panel-heading">▶ WATCH MY SIZZLE REEL</div>
+          <video controls preload="metadata" poster="images/sizzle-poster.jpg">
+            <source src="videos/sizzle-reel.mp4" type="video/mp4">
+            Your browser does not support the video element.
+          </video>
+          <div class="muted" style="padding:8px 12px;font-size:12px">Replace videos/sizzle-reel.mp4 with your reel file.</div>
+        </div>
+      </div>
+
+      <section id="games">
+        <h2>Featured Games</h2>
+        <div class="games-grid">
+          <article class="game-card">
+            <a class="game-art" href="#bearplane" aria-label="Bearplane project"><img src="images/bearplane.jpg" alt="Bearplane game artwork" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="placeholder" style="display:none">Bearplane artwork<br><small>images/bearplane.jpg</small></div></a>
+            <h3>Bearplane</h3><p>A retro arcade adventure with a bear at the controls.</p><a class="btn" href="#bearplane">Learn More →</a>
+          </article>
+          <article class="game-card">
+            <a class="game-art" href="#bloxels" aria-label="Bloxels project"><img src="images/bloxels.jpg" alt="Bloxels game artwork" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="placeholder" style="display:none">Bloxels artwork<br><small>images/bloxels.jpg</small></div></a>
+            <h3>Bloxels</h3><p>Create, play and share your own pixel worlds.</p><a class="btn" href="#bloxels">Learn More →</a>
+          </article>
+          <article class="game-card">
+            <a class="game-art" href="#321fit" aria-label="321FIT project"><img src="images/321fit.jpg" alt="321FIT app artwork" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="placeholder" style="display:none">321FIT artwork<br><small>images/321fit.jpg</small></div></a>
+            <h3>321FIT</h3><p>Turn your workout into an arcade session.</p><a class="btn" href="#321fit">Learn More →</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="press">
+        <h2>As Seen In...</h2>
+        <div class="press-grid">
+          <!-- Replace these text treatments with outlet logos or images if desired. -->
+          <a class="press-card" href="#press-stuff">Stuff</a>
+          <a class="press-card" href="#press-pocket">Pocket Gamer</a>
+          <a class="press-card" href="#press-other">News & Media</a>
+          <a class="press-card" href="#press-other">More Features</a>
+        </div>
+        <p class="muted" style="margin-top:16px">Add your news segments, interviews, articles, and media appearances here.</p>
+      </section>
+
+      <section id="more-games">
+        <h2>More Games <a class="btn" href="YOUR-ALL-GAMES-LINK" style="float:right;font-size:14px">View All Games →</a></h2>
+        <div class="small-games">
+          <a class="small-game" href="#"><div class="game-art"><img src="images/game-1.jpg" alt="Small game 1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="placeholder" style="display:none">Game 1</div></div><h3>Game Title</h3></a>
+          <a class="small-game" href="#"><div class="game-art"><img src="images/game-2.jpg" alt="Small game 2" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="placeholder" style="display:none">Game 2</div></div><h3>Game Title</h3></a>
+          <a class="small-game" href="#"><div class="game-art"><img src="images/game-3.jpg" alt="Small game 3" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="placeholder" style="display:none">Game 3</div></div><h3>Game Title</h3></a>
+          <a class="small-game" href="#"><div class="game-art"><img src="images/game-4.jpg" alt="Small game 4" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="placeholder" style="display:none">Game 4</div></div><h3>Game Title</h3></a>
+          <a class="small-game" href="#"><div class="game-art"><img src="images/game-5.jpg" alt="Small game 5" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="placeholder" style="display:none">Game 5</div></div><h3>Game Title</h3></a>
+        </div>
+      </section>
+
+      <section id="about-contact" class="about-contact">
+        <div id="about">
+          <h2>About Me</h2>
+          <p>I'm a game developer, designer, and educator focused on creating fun, innovative, and accessible experiences. From indie games to educational tools, I love turning ideas into games.</p>
+          <a class="btn" href="YOUR-ABOUT-LINK">Learn More →</a>
+        </div>
+        <div id="contact">
+          <h2>Get in Touch</h2>
+          <p>Have a project, question, or just want to say hi?</p>
+          <a class="btn" href="mailto:YOUR-EMAIL-HERE">Contact Me →</a>
+          <div class="social">
+            <a href="YOUR-YOUTUBE-LINK" aria-label="YouTube">▶ YouTube</a>
+            <a href="YOUR-X-LINK" aria-label="X">X</a>
+            <a href="YOUR-LINKEDIN-LINK" aria-label="LinkedIn">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>© <span id="year"></span> Matthew Burton. All rights reserved.</footer>
+  </div>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
